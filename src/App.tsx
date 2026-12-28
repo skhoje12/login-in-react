@@ -6,15 +6,39 @@ function App() {
   let [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   
-  let containsCaps : (password:string) =>boolean;
-  containsCaps = (password)=>{
+  const containsCaps = (password:string): boolean=>{
     return /[A-Z]/.test(password);
   }
-  const checkpass = () =>{
+  const containsSpecial = (password:string): boolean=>{
+    return /[!@#$%^&*]/.test(password);
+  }
+  const containsNum = (password:string): boolean=>{
+    return /[0-9]/.test(password);
+  }
+
+  const containNonContinuousNum = (password:string): boolean=>{
+    return /[0-9]{2}/.test(password[if(password.length > 1) {
+      for(let i = 0; i < password.length - 1; );
+  }
+
+  const checkpass = (e: React.FormEvent<HTMLFormElement>) =>{
+    e.preventDefault();
     const len = password.length;
 
-    if(len <= 8 && containsCaps(password)){ 
-      alert("invalid password");
+    if(len <= 8 ) { 
+      alert("Password should be 8 character");
+    }
+    else if(!containsCaps(password)){
+      alert("Capital letter is required");
+    }
+    else if(!containsSpecial(password)){
+      alert("Special character is required");
+    }
+    else if(!containsNum(password)){
+      alert("Number is required");
+    }
+    else if(containNonContinuousNum(password)){
+      alert("Number should not be continuous");
     }
   }
  
